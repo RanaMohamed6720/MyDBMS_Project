@@ -2,11 +2,8 @@
 
 
 # setup and sourcing
-# getting the path of the current script
-script_path="${BASH_SOURCE[0]}"
-
 # strip the filename to get the folder path
-script_folder=$(dirname "$script_path")
+script_folder=$(dirname "$0")
 
 cd "$script_folder"
 SCRIPT_DIR=$(pwd)
