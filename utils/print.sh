@@ -16,7 +16,7 @@ function print_menu()
 	"table_creation")
 	    echo "<o>-----------( Create New Table )-----------<o>"
 	    echo "Follow the prompts to define your table."
-	    echo "Type -1 as the column name to finish."
+	    echo "Press Enter as the column name to finish."
 	    echo "<o>------------------------------------------<o>" 
 	;;
 
@@ -24,8 +24,8 @@ function print_menu()
 	    echo "<o>-----------( Data Types )-----------<o>"
 	    echo "Choose the datatype for this column:"
 	    echo "1) Integer"
-            echo "2) Text"
-            echo "3) Decimal"
+        echo "2) Text"
+        echo "3) Decimal"
 	    echo "<o>------------------------------------<o>"
 	;;
 
