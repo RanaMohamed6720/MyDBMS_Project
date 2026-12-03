@@ -1,6 +1,5 @@
 #!/bin/bash
 
-
 function create_table()
 {
     db_name=$1
@@ -16,7 +15,7 @@ function create_table()
         if [ -z "$table_name" ]
         then
             # return to tell create_db that we are done adding tables
-            return 2
+            return 1
         fi
 
         case "$table_name" in

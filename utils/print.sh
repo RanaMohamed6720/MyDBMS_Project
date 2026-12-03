@@ -29,6 +29,11 @@ function print_menu()
 	    echo "<o>------------------------------------<o>"
 	;;
 
+	create_db")
+		echo "<o>-----------( Create New Database )-----------<o>"
+		echo ""
+		;;
+
 	*)
 	    echo "Unknown menu type $menu_type"
 	    ;;
