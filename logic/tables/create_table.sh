@@ -50,6 +50,14 @@ function create_table()
             break
         fi
 
+        # check if column name already exists
+        # we add commas around the list to ensure exact matches
+        if [[ ",$columns_list," == *",$col_name,"* ]]
+        then
+            echo "Column $col_name already exists in this table."
+            continue
+        fi
+
         # show the datatype menu for this column
         print_menu "datatypes"
         
