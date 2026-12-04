@@ -18,7 +18,7 @@ function print_menu()
         ;;
 
 	"db_operations")
-            echo "<o>-----------( Database Operations )-----------<o>"
+            echo "<o>-----------( Connected to $2 Database )-----------<o>"
             echo "Select a database operation:"
 	    echo "1) Create Table"
             echo "2) List Tables"
@@ -30,8 +30,6 @@ function print_menu()
             echo "<o>------------------------------------<o>"
 
         ;;
-
-	;;
 
 	"table_creation")
 	    echo "<o>-----------( Create New Table )-----------<o>"
@@ -49,7 +47,7 @@ function print_menu()
 	    echo "<o>------------------------------------<o>"
 	;;
 
-	create_db")
+	"create_db")
 		echo "<o>-----------( Create New Database )-----------<o>"
 		echo ""
 		;;
