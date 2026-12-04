@@ -8,9 +8,29 @@ function print_menu()
 
     case $menu_type in
         "main")
+	    echo "<o>-----------( Main Menu )-----------<o>"
+            echo "Select an option from the menu below:"
+            echo "1) Create Database"
+            echo "2) List Databases"
+            echo "3) Connect to Database"
+	    echo "4) Drop Database"
+            echo "<o>------------------------------------<o>"
         ;;
 
 	"db_operations")
+            echo "<o>-----------( Database Operations )-----------<o>"
+            echo "Select a database operation:"
+	    echo "1) Create Table"
+            echo "2) List Tables"
+            echo "3) Drop Table"
+            echo "4) Insert Into Table"
+            echo "5) Select From Table"
+            echo "6) Delete From Table"
+            echo "7) Update Table"
+            echo "<o>------------------------------------<o>"
+
+        ;;
+
 	;;
 
 	"table_creation")
