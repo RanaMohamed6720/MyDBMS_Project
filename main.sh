@@ -31,9 +31,66 @@ source ./logic/tables/drop_table.sh
 
 function main_screen()
 {
- 
+		while true
+		do 	
+			print_menu "main"
+			read -p "Enter your choice: " choice
+			case $choice in 
+			1) 
+				create_database
+			;; 
+			2) 
+				list_databases
+				read -p "Press enter to return to main menu.."
+                                continue
+			;;
+			3) 
+				connect_database 
+				if [ $? -eq 1 ]
+				then
+					read -p "Press enter to return to main menu.."
+					continue
+				else
+					while true
+					do
+						print_menu "db_operations" $connected_database
+						read -p "Enter your choice (-1 to return to main menu): " db_op
+						case $db_op in
+						1) # create table
+						;;
+						2) # list tables
+                                        	;;
+						3) # drop table
+						;;
+						4) # insert into table
+						;;
+						5) # select from table
+						;;
+						6) # delete from table
+						;;
+						7) # update table
+						;;
+						-1) # return to main directory
+							cd $SCRIPT_DIR	
+							break
+						;;
+						*)
+							 read -p "Invalid option. Press enter to try again.."
+						 	
+						esac
+					done	
+						 
 
-
+				
+				fi
+			;;
+			4) 	drop_database
+				read -p "Press enter to return to main menu.."
+                                continue
+				
+			;;
+			esac
+		done
 }
 
 main_screen
