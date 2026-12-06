@@ -56,13 +56,15 @@ function main_screen()
 						print_menu "db_operations" $connected_database
 						read -p "Enter your choice (-1 to return to main menu): " db_op
 						case $db_op in
-						1) # create table
+						1) 
+							create_table $connected_database
 						;;
 						2) # list tables
                                         	;;
 						3) # drop table
 						;;
-						4) # insert into table
+						4) 
+							insert_into_table $connected_database
 						;;
 						5) # select from table
 						;;

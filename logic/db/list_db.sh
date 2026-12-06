@@ -2,6 +2,7 @@
 
 function list_databases()
 {
+    clear
     # check if databases folder is empty
     if [ -z "`ls databases`" ]
     then

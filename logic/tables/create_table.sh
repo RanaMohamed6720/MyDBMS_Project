@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# args: database name
 function create_table()
 {
     db_name=$1
@@ -25,7 +26,7 @@ function create_table()
                 ;;
         esac
 
-        if [ -f "databases/$db_name/metadata/$table_name.txt" ]
+        if [ -f "$SCRIPT_DIR/databases/$db_name/metadata/$table_name.txt" ]
         then
             echo "Table $table_name already exists."
             continue
@@ -90,7 +91,7 @@ function create_table()
                 esac
         done
 
-        echo "$col_name:$col_type" >> "databases/$db_name/metadata/$table_name.txt"
+        echo "$col_name:$col_type" >> "$SCRIPT_DIR/databases/$db_name/metadata/$table_name.txt"
 
         if [ -z "$columns_list" ]
         then
@@ -108,7 +109,7 @@ function create_table()
     if [ -z "$columns_list" ]
     then
         echo "No columns defined. Table creation cancelled."
-        rm -f "databases/$db_name/metadata/$table_name.txt"
+        rm -f "$SCRIPT_DIR/databases/$db_name/metadata/$table_name.txt"
         read -p "Press enter to return."
         return 1
     fi
@@ -131,9 +132,9 @@ function create_table()
     done
 
     # save the primary key and create empty data file
-    echo "PRIMARY_KEY:$primary_key" >> "databases/$db_name/metadata/$table_name.txt"
+    echo "PRIMARY_KEY:$primary_key" >> "$SCRIPT_DIR/databases/$db_name/metadata/$table_name.txt"
 
-    touch "databases/$db_name/tables/$table_name.txt" 
+    touch "$SCRIPT_DIR/databases/$db_name/tables/$table_name.txt" 
 
     echo "Table $table_name is created successfully."
     read -p "Press Enter to return to the menu."
