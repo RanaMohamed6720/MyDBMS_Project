@@ -62,6 +62,7 @@ function main_screen()
 							create_table $connected_database
 							if [ $? -eq 1 ]
 							then 
+								cd $SCRIPT_DIR
 								break 
 							fi
 						;;
