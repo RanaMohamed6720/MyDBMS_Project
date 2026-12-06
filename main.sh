@@ -57,8 +57,15 @@ function main_screen()
 						read -p "Enter your choice (-1 to return to main menu): " db_op
 						case $db_op in
 						1) # create table
+							
+							create_table $connected_database
+							if [ $? -eq 1 ]
+							then 
+								break 
+							fi
 						;;
 						2) # list tables
+							list_tables
                                         	;;
 						3) # drop table
 						;;
