@@ -21,6 +21,7 @@ source ./logic/db/list_db.sh
 source ./logic/db/connect_db.sh
 source ./logic/db/drop_db.sh
 
+source ./logic/tables/list_tables.sh
 source ./logic/tables/create_table.sh
 source ./logic/tables/insert.sh
 source ./logic/tables/select.sh
@@ -62,13 +63,16 @@ function main_screen()
 							create_table $connected_database
 							if [ $? -eq 1 ]
 							then 
-								break 
+								continue 
 							fi
 						;;
 						2) # list tables
 							list_tables
+							read -p "Press enter to return to continue.."
                                         	;;
 						3) # drop table
+							drop_table
+							read -p "Press enter to return to continue.."
 						;;
 						4) 
 							insert_into_table $connected_database
