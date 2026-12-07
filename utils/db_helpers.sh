@@ -119,3 +119,24 @@ function parse_where_condition
         done
 }
 
+# usage: get_column_index col_name
+# sets global variables: col_index (1 based)
+# returns 0 on success, 1 if column not found
+
+function get_column_index
+{
+    col_name=$1
+    col_index=0
+    typeset -i w=0
+
+    while [ $w -lt ${#col_names[@]} ]
+    do
+        if [ "${col_names[$w]}" == "$col_name" ]
+        then
+            col_index=$((w + 1))
+            return 0
+        fi
+        w=$((w + 1))
+    done
+    return 1
+}
