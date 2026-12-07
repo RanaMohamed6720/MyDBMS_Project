@@ -140,6 +140,8 @@ function get_column_index
     done
     return 1
 
+}
+
 # Usage: Get column names of a table
 # Parameters passed: table_name
 
