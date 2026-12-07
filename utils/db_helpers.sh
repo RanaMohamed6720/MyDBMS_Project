@@ -70,3 +70,52 @@ function get_table_info
 
     return 0
 }
+
+# GLOBAL VARIABLES:
+# field_name
+# operator
+# value
+
+# Return Codes
+# 0 : Success
+# 1 : User discarded WHERE clause
+
+function parse_where_condition
+{
+        echo "Enter you WHERE condition in the folowing format:"
+        echo "-------------------------------------------------"
+        echo "  field_name relational_operator value"
+        echo "-------------------------------------------------"
+        echo "Supported operators are (=, >, <, >=, <=)"
+        echo ""
+
+        # [ ]* matches zero or more spaces
+        # (>=|<=|=|>|<) groups the supported operators using OR (|)
+        # Bash automatically stores the matched groups in BASH_REMATCH, used () to capture the matches
+        # . matches any character except a newline
+
+        regex='^([^ ]+)[ ]*(>=|<=|=|>|<)[ ]*(.+)$'
+
+        while true
+        do
+                read -p "WHERE (press Enter to discard): " condition
+
+                if [[ -z $condition ]]
+                then
+                        return 1
+                fi
+
+
+                if [[ $condition =~ $regex ]]
+                then
+                        field_name=${BASH_REMATCH[1]}
+                        operator=${BASH_REMATCH[2]}
+                        value=${BASH_REMATCH[3]}
+ 
+                        return 0
+                else
+                        echo "Invalid WHERE clause, please try again."
+                fi
+        done
+}
+
