@@ -29,9 +29,15 @@ function get_table_info
 
     # let the user choose 
     echo "Choose a table: "
-    PS3="Enter table number: "
+    PS3="Enter table number (or -1 to cancel): "
     select selected_table in $table_list
     do
+        # user typed -1 then cancel
+        if [ "$REPLY" -eq -1 ]
+        then
+            return 1
+        fi
+
         if [ -n "$selected_table" ]
         then
             break

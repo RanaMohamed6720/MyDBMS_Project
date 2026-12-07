@@ -72,13 +72,14 @@ function main_screen()
 							read -p "Press enter to return to continue.."
 						;;
 						4) 
-							insert_into_table $connected_database
+							insert_into_table 
 						;;
 						5) # select from table
 						;;
 						6) # delete from table
 						;;
 						7) # update table
+							update_table
 						;;
 						-1) # return to main directory
 							cd $SCRIPT_DIR	
