@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# set global variables: selected_table, primary_key_name, pk_index
+# returns 0 on success, 1 on failure/cancel
+
+function get_table_info
+{
+    # building a list of tables names to make user choose from
+    table_list=""
+
+    for file in metadata/*.txt
+    do
+        if [ -f "$file" ]
+        then
+            # extracting file name from the path 
+            filename=$(echo $file | cut -d/ -f2)
+
+            # removing the extension
+            t_name=$(echo $filename | sed 's/\.txt$//')
+            table_list="$table_list $t_name"
+        fi
+    done
+
+    if [ -z "$table_list" ]
+    then
+        echo "No tables exist in this database."
+        return 1
+    fi
+
+    # let the user choose 
+    echo "Choose a table: "
+    PS3="Enter table number: "
+    select selected_table in $table_list
+    do
+        if [ -n "$selected_table" ]
+        then
+            break
+        else
+            echo "Invalid choice. Try again."
+        fi
+    done
+
+    # find pk name
+    metadata_file=metadata/$selected_table.txt
+    primary_key_name=$(grep "PRIMARY_KEY" $metadata_file | cut -d: -f2)
+
+    # find pk column index
+    pk_index=1
+    for line in $(cat $metadata_file)
+    do
+        if [[ "$line" == PRIMARY_KEY* ]]
+        then
+            break
+        fi
+
+        c_name=$(echo "$line" | cut -d: -f1)
+        if [ "$c_name" == "$primary_key_name" ]
+        then
+            break
+        fi
+
+        pk_index=$((pk_index+1))
+    done
+
+    return 0
+}

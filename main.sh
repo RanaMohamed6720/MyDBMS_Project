@@ -14,6 +14,7 @@ cd "$SCRIPT_DIR"
 source ./utils/colors.sh
 source ./utils/print.sh
 source ./utils/err_handling.sh
+source ./utils/db_helpers.sh
 
 # sourcing logic scripts
 source ./logic/db/create_db.sh
@@ -58,8 +59,7 @@ function main_screen()
 						read -p "Enter your choice (-1 to return to main menu): " db_op
 						case $db_op in
 
-						1) # create table
-							
+						1) # create table	
 							create_table $connected_database
 
 						;;
