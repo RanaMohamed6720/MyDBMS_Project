@@ -50,6 +50,13 @@ function create_table()
             break
         fi
 
+        # check if column name contains spaces 
+        if [[ "$col_name" == *" "* ]]
+        then
+            echo "Column name cannot contain spaces."
+            continue
+        fi
+
         # check if column name already exists
         # we add commas around the list to ensure exact matches
         if [[ ",$columns_list," == *",$col_name,"* ]]
