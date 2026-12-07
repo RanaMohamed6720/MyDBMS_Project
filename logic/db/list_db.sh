@@ -11,7 +11,13 @@ function list_databases()
         echo "<o>-----------( Existing Databases )-----------<o>"
         echo ""
 
-        ls -F databases/ | grep "/" | sed 's/\///'
+        typeset -i i=1
+        for db in `ls -F databases/ | grep "/" | sed 's/\///'`
+        do
+            echo "$i. $db"
+            i=$((i+1))
+        done
+
         echo ""
         echo "<o>-------------------------------------------<o>"
     fi

@@ -61,10 +61,7 @@ function main_screen()
 						1) # create table
 							
 							create_table $connected_database
-							if [ $? -eq 1 ]
-							then 
-								continue 
-							fi
+
 						;;
 						2) # list tables
 							list_tables
