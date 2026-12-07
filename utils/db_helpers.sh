@@ -143,6 +143,7 @@ function get_column_index
 }
 
 # Usage: Get column names of a table
+# Returns: string of column names, comma separated
 # Parameters passed: table_name
 
 function get_column_names
@@ -150,6 +151,6 @@ function get_column_names
 	table_name=$1
 
 	# extract column names from metadata file
-	col_names=$( head -n -1 metadata/${table_name}.txt | awk -F: '{ if(NR > 1) printf ", "; printf "%s", $1;}'  )
+	col_names_str=$( head -n -1 metadata/${table_name}.txt | awk -F: '{ if(NR > 1) printf ", "; printf "%s", $1;}'  )
 
 }

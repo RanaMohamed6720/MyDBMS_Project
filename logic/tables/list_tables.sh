@@ -24,7 +24,7 @@ function list_tables
 
                 	table_num=i+1
 			
-			echo "$table_num. $table_name ($col_names)" 
+			echo "$table_num. $table_name ($col_names_str)" 
 
                 	i=i+1
         	done
