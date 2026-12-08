@@ -44,37 +44,41 @@ function insert_into_table()
         do
             read -p "Enter value for $col_name ($col_type) or press Enter to skip: " value
             
-            if [ -z "$value" ]
+            # PK: block empty and NULL
+            if [ $is_pk -eq 1 ]  
             then
-                if [ $is_pk -eq 1 ]  
+                if [ -z "$value" ] || [ "$value" == NULL ]
                 then
-                    echo "Primary key $col_name cannot be empty."
-                    continue
-                else
-                    value="NULL"
-                    valid_value=1
-                fi
-            else
-                # validate the entered value
-                validate_input "$value" "$col_type"
-                if [ $? -ne 0 ]
-                then
-                    echo "Invalid input for datatype $col_type."
+                    echo "Primary key $col_name cannot be empty or NULL."
                     continue
                 fi
-
-                # check if the primary key is duplicate
-                if [ $is_pk -eq 1 ]
-                then
-                    check_duplicate_pk tables/$selected_table.txt "$pk_index" "$value" 
-                    if [ $? -eq 0 ]
-                    then
-                        echo "Primary key $value already exists. Try again."
-                        continue
-                    fi
-                fi
-                valid_value=1
             fi
+
+            # non pk empty then put its value to null
+            if [ $is_pk -eq 0 ] && [ -z "$value" ]
+            then
+                value="NULL"
+            fi
+
+            # validate the entered value
+            validate_input "$value" "$col_type"
+            if [ $? -ne 0 ]
+            then
+                echo "Invalid input for datatype $col_type."
+                continue
+            fi
+
+            # check if the primary key is duplicate
+            if [ $is_pk -eq 1 ]
+            then
+                check_duplicate_pk tables/$selected_table.txt "$pk_index" "$value" 
+                if [ $? -eq 0 ]
+                then
+                    echo "Primary key $value already exists. Try again."
+                    continue
+                fi
+            fi
+            valid_value=1  
         done
 
         # building the row
