@@ -337,43 +337,11 @@ function will_pk_conflict
         # if yes, this row will be updated by awk
         # if no, this row will keep its current pk
         row_matches=0
-
-        case "$operator" in
-            "=")
-                if [ "$row_where_val" == "$value" ]
-                then
-                    row_matches=1
-                fi
-            ;;
-
-            ">")
-                if [ "$row_where_val" -gt "$value" ] 2>/dev/null
-                then
-                    row_matches=1
-                fi
-            ;;
-
-            "<")
-                if [ "$row_where_val" -lt "$value" ] 2>/dev/null
-                then
-                    row_matches=1
-                fi
-            ;;
-
-            ">=")
-                if [ "$row_where_val" -ge "$value" ] 2>/dev/null
-                then
-                    row_matches=1
-                fi                   
-            ;;
-
-            "<=")
-                if [ "$row_where_val" -le "$value" ] 2>/dev/null
-                then
-                    row_matches=1
-                fi                   
-            ;;
-        esac
+        row_matches_where "$row_where_val"
+        if [ $? -eq 0 ]
+        then
+            row_matches=1
+        fi
 
         # count matching rows
         if [ $row_matches -eq 1 ]
@@ -403,3 +371,31 @@ function will_pk_conflict
     return 0
 }
 
+# requires: operator, value
+# usage: row_matches_where "row_val"
+# returns: 0 if match, 1 if no match
+
+function row_matches_where
+{
+    typeset row_val=$1
+
+    case "$operator" in
+        "=")
+            if [ "$row_val" == "$value" ]; then return 0; fi
+            ;;
+        ">")
+            if [ "$row_val" -gt "$value" ] 2>/dev/null; then return 0; fi
+            ;;
+        "<")
+            if [ "$row_val" -lt "$value" ] 2>/dev/null; then return 0; fi
+            ;;
+        ">=")
+            if [ "$row_val" -ge "$value" ] 2>/dev/null; then return 0; fi
+            ;;
+        "<=")
+            if [ "$row_val" -le "$value" ] 2>/dev/null; then return 0; fi
+            ;;
+    esac
+
+    return 1
+}
