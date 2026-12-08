@@ -83,9 +83,9 @@ function get_table_info
 function parse_where_condition
 {
         echo "Enter you WHERE condition in the folowing format:"
-        echo "-------------------------------------------------"
-        echo "  field_name relational_operator value"
-        echo "-------------------------------------------------"
+	echo -e "\e[1m    +---------------------------+ "
+        echo -e "    | column_name operator value | "
+	echo -e "    +---------------------------+   \e[0m"
         echo "Supported operators are (=, >, <, >=, <=)"
         echo ""
 
@@ -139,4 +139,18 @@ function get_column_index
         w=$((w + 1))
     done
     return 1
+
+}
+
+# Usage: Get column names of a table
+# Returns: string of column names, comma separated
+# Parameters passed: table_name
+
+function get_column_names
+{
+	table_name=$1
+
+	# extract column names from metadata file
+	col_names_str=$( head -n -1 metadata/${table_name}.txt | awk -F: '{ if(NR > 1) printf ", "; printf "%s", $1;}'  )
+
 }
