@@ -65,11 +65,11 @@ function main_screen()
 						;;
 						2) # list tables
 							list_tables
-							read -p "Press enter to return to continue.."
+							read -p "Press enter to continue.."
                                         	;;
 						3) # drop table
 							drop_table
-							read -p "Press enter to return to continue.."
+							read -p "Press enter to continue.."
 						;;
 						4) 
 							insert_into_table 
@@ -77,6 +77,7 @@ function main_screen()
 						5) # select from table
 						;;
 						6) # delete from table
+							delete_from_table
 						;;
 						7) # update table
 							update_table
