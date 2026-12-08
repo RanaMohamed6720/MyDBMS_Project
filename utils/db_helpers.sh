@@ -199,10 +199,13 @@ function get_set_clauses
         do
             read -p "Enter new value for $target_col (${col_types[$target_index]}): " new_value
 
-            if [ -z "$new_value" ] && [ "$target_col" == "$primary_key_name" ]
+            if [ "$target_col" == "$primary_key_name" ]
             then
-                echo "Primary key $primary_key_name cannot be empty."
-                continue
+                if [ -z "$new_value" ] || [ "$new_value" == "NULL" ]
+                then
+                    echo "Primary key $primary_key_name cannot be empty."
+                    continue
+                fi
             fi
 
             validate_input "$new_value" ${col_types[$target_index]}
