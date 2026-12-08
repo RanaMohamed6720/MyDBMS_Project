@@ -318,6 +318,9 @@ function will_pk_conflict
         kk=$((kk+1))
     done
 
+    # count how many rows match the WHERE condition
+    typeset -i match_count=0
+
     # scan every row in the data file
     while read -r data_line
     do
@@ -369,6 +372,12 @@ function will_pk_conflict
             ;;
         esac
 
+        # count matching rows
+        if [ $row_matches -eq 1 ]
+        then
+            match_count=$((match_count + 1))
+        fi
+
         if [ $row_matches -eq 0 ] && [ "$existing_pk" == "$pk_new_value" ]
         then
             echo ""
@@ -378,6 +387,15 @@ function will_pk_conflict
         fi
 
     done < $data_file
+
+    # if more than one row matches the WHERE, assigning the same pk to all is invalid
+    if [ $match_count -gt 1 ]
+    then
+        echo ""
+        echo "Cannot set primary key to $pk_new_value."
+        echo "The WHERE condition matches $match_count rows, assigning the same PK to multiple rows is invalid."
+        return 1
+    fi
 
     return 0
 }
