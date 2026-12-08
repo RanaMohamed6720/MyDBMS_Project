@@ -29,15 +29,23 @@ function apply_update
         awk -i inplace -F: 'BEGIN { OFS=":" } { '"$assignments"' print $0 }' $data_file
     else
         # WHERE condition, filter rows
-        awk -i inplace -F: -v col="$where_col_index" -v op="$operator" -v val="$value" \
+        awk -i inplace -F: -v col="$where_col_index" -v op="$operator" -v val="$value" -v dtype="$where_col_type" \
         'BEGIN {OFS=":"}
         {
             is_match = 0
-            if (op == "=")  { if ($col == val) is_match = 1 }
-            if (op == ">")  { if ($col + 0 > val + 0)  is_match = 1 }
-            if (op == "<")  { if ($col + 0 < val + 0)  is_match = 1 }
-            if (op == ">=") { if ($col + 0 >= val + 0) is_match = 1 }
-            if (op == "<=") { if ($col + 0 <= val + 0) is_match = 1 }
+            if (dtype == "integer" || dtype == "decimal") {
+                if (op == "=")  { if ($col + 0 == val + 0) is_match = 1 }
+                if (op == ">")  { if ($col + 0 > val + 0)  is_match = 1 }
+                if (op == "<")  { if ($col + 0 < val + 0)  is_match = 1 }
+                if (op == ">=") { if ($col + 0 >= val + 0) is_match = 1 }
+                if (op == "<=") { if ($col + 0 <= val + 0) is_match = 1 }
+            } else {
+                if (op == "=")  { if ($col == val) is_match = 1 }
+                if (op == ">")  { if ($col > val)  is_match = 1 }
+                if (op == "<")  { if ($col < val)  is_match = 1 }
+                if (op == ">=") { if ($col >= val) is_match = 1 }
+                if (op == "<=") { if ($col <= val) is_match = 1 }
+            }
 
             if (is_match == 1) {
                 '"$assignments"'

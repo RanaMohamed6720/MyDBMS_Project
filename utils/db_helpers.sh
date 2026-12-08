@@ -287,6 +287,19 @@ function get_where_condition
                 return 1
             fi
             where_col_index=$col_index
+
+            # find the datatype of the WHERE column
+            where_col_type=""
+            typeset -i t=0
+            while [ $t -lt ${#col_names[@]} ]
+            do
+                if [ "${col_names[$t]}" == "$field_name" ]
+                then
+                    where_col_type="${col_types[$t]}"
+                    break
+                fi
+                t=$((t+1))
+            done
         fi
     fi
 
@@ -379,23 +392,63 @@ function row_matches_where
 {
     typeset row_val=$1
 
-    case "$operator" in
-        "=")
-            if [ "$row_val" == "$value" ]; then return 0; fi
-            ;;
-        ">")
-            if [ "$row_val" -gt "$value" ] 2>/dev/null; then return 0; fi
-            ;;
-        "<")
-            if [ "$row_val" -lt "$value" ] 2>/dev/null; then return 0; fi
-            ;;
-        ">=")
-            if [ "$row_val" -ge "$value" ] 2>/dev/null; then return 0; fi
-            ;;
-        "<=")
-            if [ "$row_val" -le "$value" ] 2>/dev/null; then return 0; fi
-            ;;
-    esac
-
+    # if the col is numeric we use numeric comparison using awk
+    if [ "$where_col_type" == "integer" ] || [ "$where_col_type" == "decimal" ]
+    then
+        case "$operator" in
+            "=")  
+                result=$(awk "BEGIN { print ($row_val == $value) }") 
+                ;;
+            ">")  
+                result=$(awk "BEGIN { print ($row_val > $value) }") 
+                ;;
+            "<")  
+                result=$(awk "BEGIN { print ($row_val < $value) }") 
+                ;;
+            ">=") 
+                result=$(awk "BEGIN { print ($row_val >= $value) }") 
+                ;;
+            "<=") 
+                result=$(awk "BEGIN { print ($row_val <= $value) }") 
+                ;;
+        esac
+        
+        # awk prints 1 for true, 0 for false
+        if [ "$result" -eq 1 ]; then return 0; fi
+    else
+        # else we use the string comparison
+        case "$operator" in
+            "=")  
+                if [[ "$row_val" == "$value" ]]
+                then 
+                    return 0
+                fi 
+                ;;
+            ">")  
+                if [[ "$row_val" > "$value" ]]
+                then 
+                    return 0
+                fi 
+                ;;
+            "<")  
+                if [[ "$row_val" < "$value" ]]
+                then
+                    return 0
+                fi
+                ;;
+            ">=") 
+                if [[ "$row_val" > "$value" ]] || [[ "$row_val" == "$value" ]]
+                then 
+                    return 0
+                fi 
+                ;;
+            "<=") 
+                if [[ "$row_val" < "$value" ]] || [[ "$row_val" == "$value" ]]
+                then 
+                    return 0
+                fi 
+                ;;
+        esac       
+    fi
     return 1
 }
