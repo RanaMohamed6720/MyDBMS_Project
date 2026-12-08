@@ -94,7 +94,7 @@ function parse_where_condition
         # Bash automatically stores the matched groups in BASH_REMATCH, used () to capture the matches
         # . matches any character except a newline
 
-        regex='^([^ ]+)[ ]*(>=|<=|=|>|<)[ ]*(.+)$'
+        regex='^([^ >=<!]+)[ ]*(>=|<=|=|>|<)[ ]*(.+)$'
 
         while true
         do
