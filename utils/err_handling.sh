@@ -15,7 +15,7 @@ function validate_input()
 
     case $dtype in
         "integer")
-            if [[ "$val" =~ ^[0-9]+$ ]]
+            if [[ "$val" =~ ^-?[0-9]+$ ]]
             then
                 return 0
             else
@@ -24,7 +24,7 @@ function validate_input()
             ;;
 
         "decimal")
-            if [[ "$val" =~ ^[0-9]+\.[0-9]+$ ]]
+            if [[ "$val" =~ ^-?[0-9]+(\.[0-9]+)?$ ]]
             then 
                 return 0
             else
