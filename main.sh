@@ -75,6 +75,7 @@ function main_screen()
 							insert_into_table 
 						;;
 						5) # select from table
+							select_from_table
 						;;
 						6) # delete from table
 							delete_from_table
