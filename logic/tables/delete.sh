@@ -2,6 +2,7 @@
 
 function delete_from_table
 {
+	echo ""
 	echo "<o>-----------( Delete From Table )-----------<o>"
 	
 	get_table_info
@@ -129,7 +130,8 @@ function delete_from_table
 				}' "tables/${selected_table}.txt" > temp.txt
 				
 				mv temp.txt tables/${selected_table}.txt
-					
+				
+				echo "Delete operation done successfully"			
 				read -p "Press Enter to return.."
 				return 0
 			fi

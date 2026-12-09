@@ -10,7 +10,8 @@ function list_tables
         else
 	        typeset -i i=0
         	typeset -i table_num
-
+		
+		echo ""
         	echo "<o>-----------( Table Names )-----------<o>"
 
         	while [ $i -lt ${#tables[*]} ]

@@ -20,7 +20,6 @@ function drop_table
                 tables[$i]=$( echo ${tables[$i]} |  sed 's/\.txt$//')
         done
 
-	echo ""	
         PS3="Choose a table to drop, enter a number (1-${#tables[*]}) or -1 to return: ";
 
         select choice in ${tables[*]}
