@@ -5,6 +5,7 @@
 
 function connect_database
 {
+	clear
         # Save list databases names in array database
         databases=($(ls databases 2> /dev/null))
         
