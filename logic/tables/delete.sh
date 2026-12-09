@@ -2,7 +2,7 @@
 
 function delete_from_table
 {
-	echo ""
+	clear
 	echo "<o>-----------( Delete From Table )-----------<o>"
 	
 	get_table_info
