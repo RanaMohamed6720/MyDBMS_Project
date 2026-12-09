@@ -50,7 +50,6 @@ function main_screen()
 				connect_database 
 				if [ $? -eq 1 ]
 				then
-					read -p "Press enter to return to main menu.."
 					continue
 				else
 					while true
